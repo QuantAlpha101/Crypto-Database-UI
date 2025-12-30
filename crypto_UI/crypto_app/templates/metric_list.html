@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block title %}Metric{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h2>Metric</h2>
+  <p class="text-muted">
+    View all metrics and filter by source, exchange, asset, resolution, category, unit, etc.
+  </p>
+</div>
+
+<div class="sticky-toolbar">
+  <form method="get" class="row g-2">
+
+    <!-- Search -->
+    <div class="col-md-2">
+      <input type="text" name="q" value="{{ search }}" class="form-control"
+             placeholder="Search metric name...">
+    </div>
+
+    <!-- Source -->
+    <div class="col-md-2">
+      <select name="source" class="form-select">
+        {% for src in sources %}
+          <option value="{{ src.id }}" {% if src.id == selected_source %}selected{% endif %}>
+            {{ src.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Exchange -->
+    <div class="col-md-1">
+      <select name="exchange_id" class="form-select">
+        <option value="">ALL</option>
+        {% for ex in exchanges %}
+          <option value="{{ ex.id }}" {% if filters.exchange_id == ex.id|stringformat:'s' %}selected{% endif %}>
+            {{ ex.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Asset -->
+    <div class="col-md-1">
+      <select name="asset_id" class="form-select">
+        <option value="">ALL</option>
+        {% for asset in assets %}
+          <option value="{{ asset.id }}" {% if filters.asset_id == asset.id|stringformat:'s' %}selected{% endif %}>
+            {{ asset.symbol }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Resolution -->
+    <div class="col-md-1">
+      <select name="resolution_id" class="form-select">
+        <option value="">ALL</option>
+        {% for res in resolutions %}
+          <option value="{{ res.id }}" {% if filters.resolution_id == res.id|stringformat:'s' %}selected{% endif %}>
+            {{ res.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Market Type -->
+    <div class="col-md-1">
+      <select name="market_type_id" class="form-select">
+        <option value="">ALL</option>
+        {% for mt in market_types %}
+          <option value="{{ mt.id }}" {% if filters.market_type_id == mt.id|stringformat:'s' %}selected{% endif %}>
+            {{ mt.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Category -->
+    <div class="col-md-1">
+      <select name="category_id" class="form-select">
+        <option value="">ALL</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if filters.category_id == c.id|stringformat:'s' %}selected{% endif %}>
+            {{ c.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Unit -->
+    <div class="col-md-1">
+      <select name="unit_id" class="form-select">
+        <option value="">ALL</option>
+        {% for u in units %}
+          <option value="{{ u.id }}" {% if filters.unit_id == u.id|stringformat:'s' %}selected{% endif %}>
+            {{ u.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Submit -->
+    <div class="col-md-1 d-grid">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</div>
+
+
+<!-- TABLE -->
+<div class="card shadow-sm mt-3">
+  <div class="card-body">
+    <table class="table table-hover table-sm align-middle">
+      <thead>
+        <tr>
+          <th>Metric Name</th>
+          <th>Coin</th>
+          <th>Exchange</th>
+          <th>Resolution</th>
+          <th>Market Type</th>
+          <th>Addition</th>
+          <th>Source</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Multi-dim</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for m in metrics %}
+          <tr>
+            <td>{{ m.metric }}</td>
+            <td>{{ m.coin }}</td>
+            <td>{{ m.exchange }}</td>
+            <td>{{ m.resolution }}</td>
+            <td>{{ m.market_type }}</td>
+            <td>{{ m.addition }}</td>
+            <td>{{ m.source }}</td>
+            <td>{{ m.start_date|date:"Y-m-d" }}</td>
+            <td>{{ m.end_date|date:"Y-m-d" }}</td>
+            <td>{{ m.is_multidim|yesno:"Yes,No" }}</td>
+
+            <td>
+              <a href="{% url 'metric_edit' metric.id %}?source={{ selected_source }}">
+                  View
+              </a>
+
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="11" class="text-center text-muted">No metrics found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

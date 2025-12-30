@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}Metric Select{% endblock %}
+
+{% block extra_head %}
+<style>
+/* ================= TOP ACTION BAR ================= */
+.top-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.top-action-bar input {
+  width: 240px;
+  height: 34px;
+  background: #e5e5e5;
+  border: none;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.top-action-bar .btn-submit {
+  background: #22c55e;
+  border: none;
+  height: 34px;
+  width: 90px;
+  font-weight: 600;
+}
+
+.top-action-bar .backtest-box {
+  margin-left: 16px;
+  background: #e5e5e5;
+  height: 34px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: #666;
+}
+
+.top-action-bar .btn-save {
+  background: #f1c232;
+  border: none;
+  height: 34px;
+  width: 80px;
+  font-weight: 600;
+}
+
+.top-action-bar .btn-cancel {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  height: 34px;
+  width: 90px;
+  font-weight: 600;
+}
+
+/* ================= FILTER BAR ================= */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.filter-item {
+  text-align: center;
+}
+
+.filter-item label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.filter-all-btn {
+  width: 100%;
+  height: 36px;
+  background: #1f4cff;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ================= TABLE ================= */
+.metric-table-wrapper {
+  background: #dcdcdc;
+  padding: 16px;
+}
+
+.metric-table-inner {
+  background: #fff;
+  min-height: 420px;
+}
+
+.metric-table th {
+  background: #e5e5e5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.metric-table td {
+  font-size: 13px;
+}
+
+.metric-table input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= TOP BAR ================= -->
+<form method="get" class="top-action-bar">
+
+  <!-- Search -->
+  <input
+    type="text"
+    name="q"
+    placeholder="Search"
+    value="{{ request.GET.q }}"
+  >
+
+  <!-- Submit -->
+  <button type="submit" class="btn-submit">
+    Submit
+  </button>
+
+  <!-- Backtest Name -->
+  <div class="backtest-box">
+    Backtest Name
+  </div>
+
+  <!-- Save / Cancel -->
+  <div style="margin-left:auto; display:flex; gap:8px;">
+    <button type="submit" formmethod="post" class="btn-save">
+      Save
+    </button>
+
+    <a href="{% url 'metric_list' %}"
+       class="btn-cancel text-decoration-none text-white d-flex align-items-center justify-content-center">
+      Cancel
+    </a>
+  </div>
+
+</form>
+
+<!-- ================= FILTER BAR ================= -->
+<div class="filter-bar">
+  <div class="filter-item"><label>Source</label><button class="filter-all-btn">ALL</button></div>
+  <div class="filter-item"><label>Exchange</label><button class="filter-all-btn">ALL</button></div>
+  <div class="filter-item"><label>Asset</label><button class="filter-all-btn">ALL</button></div>
+  <div class="filter-item"><label>Resolution</label><button class="filter-all-btn">ALL</button></div>
+  <div class="filter-item"><label>Market Type</label><button class="filter-all-btn">ALL</button></div>
+  <div class="filter-item"><label>Category</label><button class="filter-all-btn">ALL</button></div>
+  <div class="filter-item"><label>Is multidim</label><button class="filter-all-btn">ALL</button></div>
+</div>
+
+<!-- ================= METRIC TABLE ================= -->
+<form method="post">
+  {% csrf_token %}
+  <div class="metric-table-wrapper">
+    <div class="metric-table-inner">
+      <table class="table metric-table table-sm mb-0">
+        <thead>
+          <tr>
+            <th>Metric Name</th>
+            <th>Coin</th>
+            <th>Resolution</th>
+            <th>Market Type</th>
+            <th>Addition</th>
+            <th>Source Name</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Select ✓</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in metrics %}
+          <tr>
+            <td>{{ m.metric }}</td>
+            <td>{{ m.coin }}</td>
+            <td>{{ m.resolution }}</td>
+            <td>{{ m.market_type }}</td>
+            <td>{{ m.addition }}</td>
+            <td>{{ selected_source|upper }}</td>
+            <td>{{ m.start_date|date:"Y-m-d" }}</td>
+            <td>{{ m.end_date|date:"Y-m-d" }}</td>
+            <td class="text-center">
+              <input
+                type="checkbox"
+                name="metric_ids"
+                value="{{ m.id }}"
+                {% if m.id in selected_metric_ids %}checked{% endif %}
+              >
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="9" class="text-center text-muted">
+              No metrics found.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</form>
+
+{% endblock %}

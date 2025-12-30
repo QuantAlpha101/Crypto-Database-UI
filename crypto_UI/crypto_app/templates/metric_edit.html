@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Metric Edit{% endblock %}
+
+{% block content %}
+
+<style>
+/* Sticky header for metric info */
+.sticky-metric-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: #f8f9fa;
+    padding: 10px 12px;
+    border-bottom: 1px solid #ccc;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+</style>
+
+<div class="container-fluid">
+
+  <!-- ================= STICKY TOP INFO ================= -->
+  <div class="sticky-metric-header">
+
+    <div class="d-flex justify-content-between align-items-start">
+
+      <!-- LEFT INFO -->
+      <div>
+        <div class="row g-2">
+
+          <div class="col-md-6">
+            <div><strong>Metric ID :</strong> {{ metric.metric_id }}</div>
+
+            <div class="mt-1">
+              <strong>Metric Name :</strong>
+              <input type="text"
+                     name="metric"
+                     value="{{ metric.metric }}"
+                     class="form-control form-control-sm d-inline-block"
+                     style="width:220px">
+            </div>
+
+            <div class="mt-1"><strong>Coin :</strong> {{ metric.coin }}</div>
+            <div class="mt-1"><strong>Exchange :</strong> {{ metric.exchange }}</div>
+          </div>
+
+          <div class="col-md-6">
+            <div><strong>Source Name :</strong> {{ metric.source }}</div>
+            <div class="mt-1"><strong>Resolution :</strong> {{ metric.resolution }}</div>
+            <div class="mt-1"><strong>Market Type :</strong> {{ metric.market_type }}</div>
+            <div class="mt-1"><strong>Addition :</strong> {{ metric.addition }}</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="text-end">
+        <button class="btn btn-success mb-2 px-4">Save</button><br>
+        <a href="{% url 'metric_list' %}" class="btn btn-warning px-4">Back</a>
+      </div>
+
+    </div>
+  </div>
+  <!-- ================= END STICKY TOP ================= -->
+
+  <!-- ================= DATA TABLE ================= -->
+  <div class="card mt-2">
+    <div class="card-body p-0" style="max-height:70vh; overflow-y:auto;">
+
+      <table class="table table-sm mb-0">
+        <thead style="background:#dcdcdc; position: sticky; top: 0; z-index: 10;">
+          <tr>
+            <th class="ps-3">Open Date</th>
+            <th>Close Date</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for row in data_rows %}
+          <tr>
+            <td class="ps-3">{{ row.open_ts }}</td>
+            <td>{{ row.ts }}</td>
+            <td>{{ row.value }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" class="text-center text-muted py-4">
+              No data available
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- GREY FILLER AREA -->
+      <div style="height:260px;background:#e6e6e6;"></div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

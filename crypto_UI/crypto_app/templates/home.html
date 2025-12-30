@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Scrollable table container */
+    .scroll-table {
+        max-height: 240px;   /* shows about 6 rows */
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .scroll-table table {
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="page-header">
+  <h2>Home</h2>
+  <p class="text-muted mb-0">
+    Overview of metrics by Source, Coin, Resolution and Exchange.
+  </p>
+</div>
+
+<div class="row mt-3">
+
+  <!-- Source card -->
+  <div class="col-md-6 mb-3">
+    <div class="card" style="background:#e5e5e5;">
+      <div class="card-body">
+        <h5 class="text-center mb-3"><strong>Source</strong></h5>
+
+        <div class="scroll-table">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Source</th>
+                <th style="width: 80px;">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in source_summary %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ row.source_name }}</td>
+                  <td>{{ row.metric_count }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="3" class="text-center text-muted">No data.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Coin card -->
+  <div class="col-md-6 mb-3">
+    <div class="card" style="background:#e5e5e5;">
+      <div class="card-body">
+        <h5 class="text-center mb-3"><strong>Coin</strong></h5>
+
+        <div class="scroll-table">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Coin Name</th>
+                <th style="width: 80px;">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in coin_summary %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ row.coin_name }}</td>
+                  <td>{{ row.metric_count }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="3" class="text-center text-muted">No data.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row">
+
+  <!-- Resolution card -->
+  <div class="col-md-6 mb-3">
+    <div class="card" style="background:#e5e5e5;">
+      <div class="card-body">
+        <h5 class="text-center mb-3"><strong>Resolution</strong></h5>
+
+        <div class="scroll-table">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Resolution</th>
+                <th style="width: 80px;">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in resolution_summary %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ row.resolution_name }}</td>
+                  <td>{{ row.metric_count }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="3" class="text-center text-muted">No data.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Exchange card -->
+  <div class="col-md-6 mb-3">
+    <div class="card" style="background:#e5e5e5;">
+      <div class="card-body">
+        <h5 class="text-center mb-3"><strong>Exchange</strong></h5>
+
+        <div class="scroll-table">
+          <table class="table table-sm mb-0">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Exchange</th>
+                <th style="width: 80px;">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in exchange_summary %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ row.exchange_name }}</td>
+                  <td>{{ row.metric_count }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="3" class="text-center text-muted">No data.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

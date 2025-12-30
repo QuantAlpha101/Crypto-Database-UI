@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block title %}Metric Parameter{% endblock %}
+
+{% block content %}
+
+<style>
+  /* Sticky header support */
+  .table-container {
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+
+  .table-container thead th {
+    position: sticky;
+    top: 0;
+    background-color: #ffffff;
+    z-index: 10;
+    border-bottom: 2px solid #dee2e6;
+  }
+</style>
+
+<div class="page-header">
+  <h2>Metric Parameter</h2>
+  <p class="text-muted">
+    For each metric, show how many parameters (e.g., accumulation_balance with unit = native / usd).
+  </p>
+</div>
+
+<div class="sticky-toolbar mb-3">
+  <form method="get" class="row g-2">
+    <div class="col-md-4">
+      <input
+        type="text"
+        name="q"
+        value="{{ search }}"
+        class="form-control"
+        placeholder="Search by metric name..."
+      >
+    </div>
+
+    <div class="col-md-3">
+      <select name="source" class="form-select">
+        {% for source in sources %}
+          <option value="{{ source.id }}"
+                  {% if source.selected %}selected{% endif %}>
+            {{ source.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+  </form>
+</div>
+
+<div class="card shadow-sm mt-3">
+  <div class="card-body p-0">
+
+    <!-- SCROLLABLE + STICKY TABLE -->
+    <div class="table-container">
+      <table class="table table-hover table-sm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Metric Name</th>
+            <th>Coin</th>
+            <th>Resolution</th>
+            <th>Market Type</th>
+            <th>Unit</th>
+            <th>Source Name</th>
+            <th>Exchange</th>
+            <th>Addition</th>
+            <th class="table-actions text-center">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for mp in metric_parameters %}
+            <tr>
+              <td>{{ mp.metric }}</td>
+              <td>{{ mp.coin }}</td>
+              <td>{{ mp.resolution }}</td>
+              <td>{{ mp.market_type }}</td>
+              <td>{{ mp.unit }}</td>
+              <td>{{ mp.source }}</td>
+              <td>{{ mp.exchange }}</td>
+              <td>{{ mp.addition }}</td>
+
+              <td class="text-center">
+                {% if mp.metric %}
+                  <a href="{% url 'view_metric' mp.metric %}"
+                     class="btn btn-sm btn-primary">
+                    View
+                  </a>
+                {% else %}
+                  <span class="text-muted">N/A</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="9" class="text-center text-muted py-4">
+                No metric parameters found.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

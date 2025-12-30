@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}View Metric{% endblock %}
+
+{% block content %}
+
+<!-- ================= TOP BAR ================= -->
+<div class="d-flex align-items-center gap-2 mb-3">
+    <input
+        type="text"
+        class="form-control"
+        placeholder="Search"
+        style="max-width: 300px;"
+    />
+    <button class="btn btn-success">Submit</button>
+
+    <div class="ms-4">
+        <button class="btn btn-secondary">Backtest1</button>
+        <button class="btn btn-success ms-2">Start</button>
+    </div>
+</div>
+
+<!-- ================= FILTER BAR ================= -->
+<div class="mb-3">
+    <div class="row g-2">
+
+        <div class="col">
+            <div class="fw-bold small mb-1">Source</div>
+            <button class="btn btn-primary w-100 btn-sm">ALL</button>
+        </div>
+
+        <div class="col">
+            <div class="fw-bold small mb-1">Exchange</div>
+            <button class="btn btn-primary w-100 btn-sm">ALL</button>
+        </div>
+
+        <div class="col">
+            <div class="fw-bold small mb-1">Asset</div>
+            <button class="btn btn-primary w-100 btn-sm">ALL</button>
+        </div>
+
+        <div class="col">
+            <div class="fw-bold small mb-1">Resolution</div>
+            <button class="btn btn-primary w-100 btn-sm">ALL</button>
+        </div>
+
+        <div class="col">
+            <div class="fw-bold small mb-1">Market Type</div>
+            <button class="btn btn-primary w-100 btn-sm">ALL</button>
+        </div>
+
+        <div class="col">
+            <div class="fw-bold small mb-1">Category</div>
+            <button class="btn btn-primary w-100 btn-sm">ALL</button>
+        </div>
+
+        <div class="col">
+            <div class="fw-bold small mb-1">Is multidim</div>
+            <button class="btn btn-primary w-100 btn-sm">ALL</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= TABLE ================= -->
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Metric Name</th>
+                    <th>Coin</th>
+                    <th>Exchange</th>
+                    <th>Resolution</th>
+                    <th>Market Type</th>
+                    <th>Addition</th>
+                    <th>Source Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for r in rows %}
+                <tr>
+                    <td>{{ metric_name }}</td>
+                    <td>{{ r.coin }}</td>
+                    <td>{{ r.exchange }}</td>
+                    <td>{{ r.resolution }}</td>
+                    <td>{{ r.market_type }}</td>
+                    <td>{{ r.addition }}</td>
+                    <td>{{ r.source }}</td>
+                    <td>{{ r.start_date|date:"Y-m-d" }}</td>
+                    <td>{{ r.end_date|date:"Y-m-d" }}</td>                   
+                    
+                    <td class="text-center">
+                        <a href="{% url 'metric_edit' r.metric_id %}?source={{ r.source|lower }}"
+                            class="btn btn-success btn-sm">
+                            View
+                        </a>
+                     </td>
+
+
+
+
+
+  
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="text-center text-muted py-3">
+                        No data found.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
